@@ -1,228 +1,339 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ashwin</title>
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <style>
-        /* 1. Formatting Text and Colors: CSS Variables and Font */
-        :root {
-            --color-primary: #8b5cf6; /* Violet-500 */
-            --color-secondary: #c4b5fd; /* Violet-300 */
-            --color-text-light: #f3f4f6; /* Gray-100 */
-            --color-text-dark: #1f2937; /* Gray-800 */
-            --color-bg-dark: #111827; /* Gray-900 */
-            --color-card-bg: #1f2937; /* Gray-800 */
-        }
-        
-        body {
-            background-color: var(--color-bg-dark);
-            color: var(--color-text-light);
-            font-family: 'Inter', sans-serif;
-            /* Applying line height and letter spacing for readability */
-            line-height: 1.6;
-            letter-spacing: 0.01em;
-        }
-
-        /* 5. Transitions, Transforms, and Animations: Fade-in animation for header */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .animated-header {
-            animation: fadeIn 1.2s ease-out both;
-        }
-
-        /* Custom gradient background for the Hero section */
-        .hero-bg {
-            background: linear-gradient(180deg, rgba(17, 24, 39, 1) 0%, rgba(31, 41, 55, 1) 50%, rgba(17, 24, 39, 1) 100%);
-        }
-
-        /* Custom transition rule for project cards */
-        .project-card-hover {
-            transition: all 0.3s ease-in-out;
-        }
-        .project-card-hover:hover {
-            /* 5. Transitions, Transforms, and Animations: Transform on hover */
-            transform: translateY(-5px) scale(1.02);
-            box-shadow: 0 20px 25px -5px rgba(139, 92, 246, 0.2), 0 8px 10px -6px rgba(139, 92, 246, 0.2);
-        }
-
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ashwin — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --violet-500:#8b5cf6;
+      --violet-600:#7c3aed;
+      --bg:#0b1020;
+      --card:#0f1724;
+      --muted:#9ca3af;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#06070a 0%,#071028 60%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      text-rendering:optimizeLegibility;
+    }
+    .nav-underline{position:relative}
+    .nav-underline::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%) scaleX(0);
+      bottom:-6px;
+      height:2px;
+      width:60%;
+      background:linear-gradient(90deg,var(--violet-500),#60a5fa);
+      transform-origin:center;
+      transition:transform .28s cubic-bezier(.2,.9,.3,1);
+    }
+    .nav-underline:hover::after,.nav-underline.active::after{transform:translateX(-50%) scaleX(1)}
+    .blob{
+      position:absolute;
+      filter:blur(60px);
+      opacity:.55;
+      mix-blend-mode:screen;
+      will-change:transform,opacity;
+      pointer-events:none;
+    }
+    .hero-canvas{position:absolute;inset:0;z-index:0}
+    .project-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));backdrop-filter: blur(6px)}
+    .typed-caret{display:inline-block;width:1px;background:var(--violet-500);margin-left:4px;animation:blink 1s steps(2) infinite}
+    @keyframes blink{50%{opacity:.1}}
+    .modal-backdrop{backdrop-filter:blur(4px);background:rgba(2,6,23,.6)}
+    .sr-only-focusable:focus{position:static;clip:auto;height:auto;width:auto;margin:0;padding:.5rem .75rem;background:#111827;color:white;border-radius:.375rem}
+    @media (prefers-reduced-motion:reduce){
+      *{animation:none!important;transition:none!important}
+    }
+  </style>
 </head>
-<body>
-
-    <!-- 3. Floating and Positioning: Fixed Navigation Bar -->
-    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-gray-900/90 backdrop-blur-sm shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <!-- Logo/Branding -->
-                <div class="flex-shrink-0">
-                    <a href="#hero" class="text-2xl font-bold text-violet-400">Karthik <span class="text-white">Dev</span></a>
-                </div>
-                
-                <!-- Navigation Links -->
-                <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
-                    <a href="#about" class="nav-link text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">About</a>
-                    <a href="#projects" class="nav-link text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">Projects</a>
-                    <a href="#contact" class="nav-link text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">Contact</a>
-                </div>
-
-                <!-- Mobile Menu Button (Hamburger) -->
-                <button type="button" class="sm:hidden text-gray-400 hover:text-white" aria-expanded="false" onclick="toggleMobileMenu()">
-                    <!-- Icon placeholder (using SVG for portability) -->
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                </button>
-            </div>
+<body class="antialiased selection:bg-violet-500 selection:text-white">
+  <nav id="navbar" class="fixed top-4 left-0 right-0 z-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-center justify-between p-3 bg-black/30 backdrop-blur rounded-xl border border-white/5 shadow">
+        <a href="#hero" class="flex items-center gap-3 text-white no-underline">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-violet-400 to-violet-700 flex items-center justify-center text-black font-extrabold">A</div>
+          <div>
+            <div class="text-sm font-semibold leading-tight">Ashwin Annamalai</div>
+            <div class="text-[11px] text-zinc-400 -mt-0.5">Full-Stack · Web & AI</div>
+          </div>
+        </a>
+        <div class="hidden sm:flex items-center gap-6">
+          <a class="nav-underline text-sm text-zinc-200 hover:text-white" href="#about">About</a>
+          <a class="nav-underline text-sm text-zinc-200 hover:text-white" href="#projects">Projects</a>
+          <a class="nav-underline text-sm text-zinc-200 hover:text-white" href="#contact">Contact</a>
+          <a class="ml-2 inline-flex items-center gap-2 bg-violet-600/95 hover:bg-violet-700 text-white text-sm font-medium py-2 px-4 rounded-full" href="#projects">View Work</a>
         </div>
-        
-        <!-- Mobile Menu (Hidden by default) -->
-        <div id="mobile-menu" class="sm:hidden hidden">
-            <div class="px-2 pt-2 pb-3 space-y-1">
-                <a href="#about" onclick="toggleMobileMenu()" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">About</a>
-                <a href="#projects" onclick="toggleMobileMenu()" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">Projects</a>
-                <a href="#contact" onclick="toggleMobileMenu()" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">Contact</a>
-            </div>
+        <button id="burger" aria-expanded="false" aria-controls="mobileMenu" class="sm:hidden p-2 rounded-md bg-white/5 text-zinc-200 focus:outline-none">
+          <svg id="burgerIcon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+      <div id="mobileMenu" class="sm:hidden mt-3 hidden">
+        <div class="bg-black/40 backdrop-blur rounded-xl p-3 border border-white/5">
+          <a class="block py-2 px-3 rounded text-sm text-zinc-200 hover:bg-white/5" href="#about">About</a>
+          <a class="block py-2 px-3 rounded text-sm text-zinc-200 hover:bg-white/5" href="#projects">Projects</a>
+          <a class="block py-2 px-3 rounded text-sm text-zinc-200 hover:bg-white/5" href="#contact">Contact</a>
         </div>
-    </nav>
+      </div>
+    </div>
+  </nav>
 
-    <main class="pt-16">
-        
-        <!-- Hero Section (Banner) -->
-        <section id="hero" class="hero-bg min-h-[calc(100vh-64px)] flex items-center justify-center p-8">
-            <div class="animated-header text-center max-w-4xl">
-                <!-- 1. Formatting Text: Large Heading -->
-                <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight mb-4 leading-tight">
-                    Hello, I'm <span class="text-violet-400">Karthik Jayaram</span>.
-                </h1>
-                <!-- 1. Formatting Text: Subheading -->
-                <p class="text-xl sm:text-2xl font-light text-gray-300 mb-10">
-                    A Full-Stack Developer creating responsive and impactful web solutions.
-                </p>
-                <!-- 5. Transitions, Transforms, and Animations: Button with hover effect -->
-                <a href="#projects" class="inline-block bg-violet-600 hover:bg-violet-700 text-white font-semibold py-3 px-8 rounded-full transition duration-300 ease-in-out transform hover:scale-105 shadow-xl">
-                    View My Work
-                </a>
+  <main class="pt-28">
+    <section id="hero" class="relative overflow-hidden min-h-[calc(100vh-8rem)] flex items-center">
+      <canvas id="particles" class="hero-canvas"></canvas>
+      <div class="blob w-72 h-72 rounded-full bg-gradient-to-br from-pink-500 to-orange-400 left-6 top-10" style="transform:translate3d(-10%,0,0)"></div>
+      <div class="blob w-96 h-96 rounded-full bg-gradient-to-tr from-violet-500 to-indigo-600 right-6 top-16" style="transform:translate3d(10%,0,0)"></div>
+
+      <div class="max-w-6xl mx-auto px-6 relative z-10 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight mb-4">
+              Hello, I'm <span id="typed-name" class="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 to-sky-400">Ashwin</span><span class="typed-caret" aria-hidden="true"></span>
+            </h1>
+            <p class="text-lg text-zinc-300 max-w-xl mb-6">I build fast, accessible and delightful web experiences. I enjoy turning complex problems into simple, beautiful and intuitive interfaces.</p>
+            <div class="flex items-center gap-3">
+              <a href="#projects" class="inline-flex items-center gap-3 bg-violet-600 hover:bg-violet-700 text-white font-semibold py-3 px-5 rounded-full shadow-lg transform transition">See Projects</a>
+              <a href="#contact" class="px-4 py-3 rounded-full border border-white/8 text-sm text-zinc-200 hover:bg-white/5">Contact</a>
             </div>
-        </section>
+            <div class="mt-8 flex items-center gap-4 text-sm text-zinc-400">
+              <div class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-violet-400" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l.347 1.07a1 1 0 00.95.69h1.127c.969 0 1.371 1.24.588 1.81l-.912.663a1 1 0 00-.364 1.118l.347 1.07c.3.921-.755 1.688-1.54 1.118l-.912-.663a1 1 0 00-1.176 0l-.912.663c-.785.57-1.84-.197-1.54-1.118l.347-1.07a1 1 0 00-.364-1.118L3.437 6.497c-.783-.57-.38-1.81.588-1.81h1.127a1 1 0 00.95-.69l.347-1.07z"/></svg> Available for freelance</div>
+              <div class="inline-flex items-center gap-2">Based in India</div>
+            </div>
+          </div>
 
-        <!-- About Section -->
-        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
-            <!-- 4. Page Layout with CSS: Flexbox for responsive layout -->
-            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
-                <!-- Profile Image Placeholder (3. Floating and Positioning: Used with Flex) -->
-                <div class="lg:w-1/3 w-full flex justify-center lg:justify-start">
-                    <img 
-                        src="https://placehold.co/300x300/8b5cf6/ffffff?text=Karthik+Profile" 
-                        alt="Profile Placeholder" 
-                        class="rounded-full border-4 border-violet-500 shadow-2xl w-64 h-64 object-cover">
+          <div class="relative">
+            <div class="project-card p-8 rounded-2xl shadow-2xl border border-white/4 transform transition-all" style="translate:0 0">
+              <div class="w-full h-56 bg-gradient-to-br from-white/5 to-white/2 rounded-xl overflow-hidden relative">
+                <svg viewBox="0 0 600 200" class="absolute inset-0 w-full h-full" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity="0.7"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0.7"/></linearGradient>
+                  </defs>
+                  <path d="M0 120 C150 200 350 40 600 120 L600 200 L0 200 Z" fill="url(#g)"/>
+                </svg>
+                <div class="absolute inset-0 flex flex-col justify-end p-6">
+                  <div class="text-xs text-zinc-200 uppercase">Featured</div>
+                  <div class="text-2xl font-bold text-white">Data Viz Studio</div>
                 </div>
-                
-                <div class="lg:w-2/3 w-full text-center lg:text-left">
-                    <h2 class="text-3xl sm:text-4xl font-bold text-violet-400 mb-4">About Me</h2>
-                    <p class="mb-4 text-gray-300">
-                        I specialize in modern JavaScript frameworks, building robust and scalable applications from front to back. My focus is on delivering highly performant and accessible user experiences.
-                    </p>
-                    <p class="text-gray-300">
-                        Hired by **WebVibe Studios** as a Front-End Designer, I am driven by clean code, pixel-perfect design, and solving complex problems with elegant solutions. Let's build something amazing together.
-                    </p>
-                </div>
+              </div>
+              <div class="mt-6 text-zinc-300">
+                Interactive analytics dashboards with smooth transitions and realtime charts. Built for performance and accessibility.
+              </div>
+              <div class="mt-6 flex gap-3 items-center">
+                <button class="open-demo inline-flex items-center gap-2 bg-white text-black px-4 py-2 rounded-full text-sm">Open Preview</button>
+                <div class="text-sm text-zinc-400">D3 · Vue · Node</div>
+              </div>
             </div>
-        </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-800">
-            <div class="max-w-7xl mx-auto">
-                <h2 class="text-3xl sm:text-4xl font-bold text-center text-violet-400 mb-12">Featured Projects</h2>
-                
-                <!-- 4. Page Layout with CSS & 6. Responsive Design: CSS Grid for project cards -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    
-                    <!-- Project Card 1 -->
-                    <div class="project-card-hover bg-gray-900 p-6 rounded-xl border border-gray-700">
-                        <!-- 2. Borders and Radius: Soft, modern card layout -->
-                        <h3 class="text-xl font-semibold mb-3 text-violet-300">E-Commerce API Service</h3>
-                        <p class="text-gray-400 mb-4 text-sm">A highly scalable backend service built with Node.js and MongoDB, featuring authentication and payment gateway integration.</p>
-                        <!-- 2. Padding/Margin: Spacing elements -->
-                        <div class="flex flex-wrap gap-2 text-sm">
-                            <span class="bg-violet-600/20 text-violet-300 px-3 py-1 rounded-full">Node.js</span>
-                            <span class="bg-violet-600/20 text-violet-300 px-3 py-1 rounded-full">MongoDB</span>
-                            <span class="bg-violet-600/20 text-violet-300 px-3 py-1 rounded-full">Express</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Card 2 -->
-                    <div class="project-card-hover bg-gray-900 p-6 rounded-xl border border-gray-700">
-                        <h3 class="text-xl font-semibold mb-3 text-violet-300">Real-time Chat App</h3>
-                        <p class="text-gray-400 mb-4 text-sm">A single-page application (SPA) using React and WebSockets for instant messaging with a clean, mobile-first interface.</p>
-                        <div class="flex flex-wrap gap-2 text-sm">
-                            <span class="bg-violet-600/20 text-violet-300 px-3 py-1 rounded-full">React</span>
-                            <span class="bg-violet-600/20 text-violet-300 px-3 py-1 rounded-full">Socket.io</span>
-                            <span class="bg-violet-600/20 text-violet-300 px-3 py-1 rounded-full">Tailwind CSS</span>
-                        </div>
-                    </div>
-
-                    <!-- Project Card 3 -->
-                    <div class="project-card-hover bg-gray-900 p-6 rounded-xl border border-gray-700">
-                        <h3 class="text-xl font-semibold mb-3 text-violet-300">Data Visualization Dashboard</h3>
-                        <p class="text-gray-400 mb-4 text-sm">An interactive dashboard to display complex analytical data using D3.js, ensuring high performance on all devices.</p>
-                        <div class="flex flex-wrap gap-2 text-sm">
-                            <span class="bg-violet-600/20 text-violet-300 px-3 py-1 rounded-full">D3.js</span>
-                            <span class="bg-violet-600/20 text-violet-300 px-3 py-1 rounded-full">Vue.js</span>
-                            <span class="bg-violet-600/20 text-violet-300 px-3 py-1 rounded-full">Responsive Grid</span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-xl mx-auto text-center">
-                <h2 class="text-3xl sm:text-4xl font-bold text-violet-400 mb-4">Get In Touch</h2>
-                <p class="text-gray-300 mb-8">
-                    Have a project in mind or just want to say hello? I'm currently open to new opportunities.
-                </p>
-                <a href="mailto:karthik.dev@example.com" class="inline-block bg-violet-600 hover:bg-violet-700 text-white font-semibold py-3 px-8 rounded-full transition duration-300 ease-in-out transform hover:scale-105 shadow-xl">
-                    Email Me
-                </a>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <!-- 2. Backgrounds: Simple dark background -->
-    <footer class="bg-gray-900 border-t border-gray-800 mt-10">
-        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500">
-            &copy; <span id="current-year"></span> Karthik Jayaram. Designed for WebVibe Studios.
+            <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-gradient-to-br from-pink-500 to-orange-400 opacity-60 blur-2xl"></div>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script>
-        // JavaScript for mobile menu toggle
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
+    <section id="about" class="py-20">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+          <div class="lg:col-span-1">
+            <h2 class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-violet-300 to-sky-400 mb-3">About Me</h2>
+            <p class="text-zinc-300">I focus on building experiences that load fast, feel native, and provide clear user value. I work across front-end and back-end tech, with a soft spot for clean UI and fast APIs.</p>
+            <div class="mt-6 flex gap-3">
+              <a href="#" class="px-3 py-2 rounded bg-white/5 text-sm">Resume</a>
+              <a href="#contact" class="px-3 py-2 rounded bg-violet-600 text-white text-sm">Hire Me</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="p-6 bg-[#071124] rounded-xl border border-white/4">
+              <div class="text-xs text-zinc-400">Skills</div>
+              <div class="mt-4 flex flex-wrap gap-3">
+                <span class="text-sm px-3 py-1 rounded-full bg-white/5">JavaScript</span>
+                <span class="text-sm px-3 py-1 rounded-full bg-white/5">React</span>
+                <span class="text-sm px-3 py-1 rounded-full bg-white/5">Node.js</span>
+                <span class="text-sm px-3 py-1 rounded-full bg-white/5">D3</span>
+                <span class="text-sm px-3 py-1 rounded-full bg-white/5">Tailwind</span>
+              </div>
+            </div>
+
+            <div class="p-6 bg-[#071124] rounded-xl border border-white/4">
+              <div class="text-xs text-zinc-400">Experience</div>
+              <div class="mt-4">
+                <div class="text-sm text-zinc-300">Frontend Designer — WebVibe Studios</div>
+                <div class="text-xs text-zinc-400 mt-1">2023 — Present</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-20 bg-gradient-to-b from-transparent to-black/20">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-white mb-8 text-center">Featured Projects</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <article class="project-card group rounded-2xl p-6 project-tilt" tabindex="0">
+            <div class="h-40 rounded-xl overflow-hidden mb-4 bg-gradient-to-br from-white/4 to-white/2"></div>
+            <h3 class="text-xl font-semibold mb-2">Real-time Chat App</h3>
+            <p class="text-zinc-400 text-sm">React SPA with Socket-based realtime messaging and read receipts.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <div class="text-xs text-zinc-400">React · Socket.io</div>
+              <button class="open-demo text-sm px-3 py-1 rounded-full bg-white/5">Preview</button>
+            </div>
+          </article>
+
+          <article class="project-card group rounded-2xl p-6 project-tilt" tabindex="0">
+            <div class="h-40 rounded-xl overflow-hidden mb-4 bg-gradient-to-br from-white/4 to-white/2"></div>
+            <h3 class="text-xl font-semibold mb-2">E-Commerce API</h3>
+            <p class="text-zinc-400 text-sm">Robust Node + Mongo service with auth and payments.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <div class="text-xs text-zinc-400">Node · Mongo</div>
+              <button class="open-demo text-sm px-3 py-1 rounded-full bg-white/5">Preview</button>
+            </div>
+          </article>
+
+          <article class="project-card group rounded-2xl p-6 project-tilt" tabindex="0">
+            <div class="h-40 rounded-xl overflow-hidden mb-4 bg-gradient-to-br from-white/4 to-white/2"></div>
+            <h3 class="text-xl font-semibold mb-2">Analytics Dashboard</h3>
+            <p class="text-zinc-400 text-sm">Interactive charts and smooth filtering for large datasets.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <div class="text-xs text-zinc-400">D3 · Vue</div>
+              <button class="open-demo text-sm px-3 py-1 rounded-full bg-white/5">Preview</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-20">
+      <div class="max-w-3xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold text-white mb-4">Get in touch</h2>
+        <p class="text-zinc-300 mb-8">Have a project or just want to say hi? Send a message and I’ll get back within a few days.</p>
+        <div class="inline-flex gap-3">
+          <a href="mailto:ashwin@example.com" class="px-6 py-3 rounded-full bg-violet-600 text-white">Email Me</a>
+          <a href="#" class="px-6 py-3 rounded-full border border-white/8 text-zinc-200">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8">
+    <div class="max-w-6xl mx-auto px-6 text-center text-sm text-zinc-400">
+      &copy; <span id="year"></span> Ashwin. Designed for WebVibe Studios.
+    </div>
+  </footer>
+
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center z-60">
+    <div class="modal-backdrop absolute inset-0"></div>
+    <div class="relative z-20 w-[90%] max-w-3xl bg-[#071124] rounded-2xl border border-white/6 p-6 shadow-2xl">
+      <button id="closeModal" class="absolute right-4 top-4 p-2 rounded-md bg-white/5">Close</button>
+      <h3 class="text-2xl font-semibold mb-2">Project Preview</h3>
+      <p class="text-zinc-300">This is a sample preview for the project. Replace with screenshots or live iframe.</p>
+      <div class="mt-4 h-56 bg-gradient-to-br from-white/4 to-white/2 rounded-lg"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script>
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burger.addEventListener('click',()=>{const open=mobileMenu.classList.toggle('hidden');burger.setAttribute('aria-expanded',String(!open))});
+
+    const typedText = "Ashwin Annamalai — Full-Stack Developer";
+    let i=0;
+    const nameEl = document.getElementById('typed-name');
+    const caret = document.querySelector('.typed-caret');
+    (function type(){
+      if(i<=typedText.length){
+        nameEl.textContent = typedText.slice(0,i);
+        i++;
+        setTimeout(type,40);
+      } else{
+        caret.style.opacity='0';
+      }
+    })();
+
+    const projects = document.querySelectorAll('.project-tilt');
+    projects.forEach(card=>{
+      card.addEventListener('mousemove',e=>{
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX-rect.left)/rect.width;
+        const y = (e.clientY-rect.top)/rect.height;
+        const rx = (y-0.5)*8;
+        const ry = (x-0.5)*-12;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(6px)`;
+        card.style.transition = 'transform 0.05s linear';
+      });
+      card.addEventListener('mouseleave',()=>{
+        card.style.transform = 'none';
+        card.style.transition = 'transform 0.4s cubic-bezier(.2,.9,.3,1)';
+      });
+      card.addEventListener('focus',(e)=>{gsap.to(card,{scale:1.02,duration:.18})});
+      card.addEventListener('blur',(e)=>{gsap.to(card,{scale:1,duration:.18})});
+    });
+
+    const openBtns = document.querySelectorAll('.open-demo');
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('closeModal');
+    openBtns.forEach(b=>b.addEventListener('click',()=>{
+      modal.classList.remove('hidden');
+      gsap.fromTo('#modal .relative',{y:40,opacity:0},{y:0,opacity:1,duration:.4});
+    }));
+    closeModal.addEventListener('click',()=>{gsap.to('#modal .relative',{y:20,opacity:0,duration:.25, onComplete:()=>modal.classList.add('hidden')})});
+    modal.addEventListener('click',(e)=>{if(e.target===modal) {gsap.to('#modal .relative',{y:20,opacity:0,duration:.25, onComplete:()=>modal.classList.add('hidden')})}});
+
+    const revealElems = document.querySelectorAll('section, article, .project-card');
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          gsap.fromTo(entry.target,{y:18,opacity:0},{y:0,opacity:1,duration:.66,stagger:.08,overwrite:true});
+          revealObserver.unobserve(entry.target);
         }
+      });
+    },{threshold:.12});
+    revealElems.forEach(el=>revealObserver.observe(el));
 
-        // Set current year in footer
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-        
-        // Simple smooth scrolling for navigation links
-        document.querySelectorAll('a.nav-link[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
+    const particles = document.getElementById('particles');
+    const ctx = particles.getContext('2d');
+    let W = innerWidth;
+    let H = innerHeight;
+    particles.width = W;
+    particles.height = H;
+    const ps = [];
+    for(let j=0;j<80;j++){
+      ps.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+0.3,vx:(Math.random()-0.5)*0.2,vy:(Math.random()-0.5)*0.2,alpha:Math.random()*0.6+0.15})
+    }
+    function anim(){
+      ctx.clearRect(0,0,W,H);
+      for(const p of ps){
+        p.x+=p.vx;
+        p.y+=p.vy;
+        if(p.x<0) p.x=W;
+        if(p.x>W) p.x=0;
+        if(p.y<0) p.y=H;
+        if(p.y>H) p.y=0;
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(124,58,237,${p.alpha})`;
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+      }
+      requestAnimationFrame(anim);
+    }
+    anim();
+    addEventListener('resize',()=>{W=innerWidth;H=innerHeight;particles.width=W;particles.height=H});
+  </script>
 </body>
 </html>
